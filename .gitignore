@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+*.tmp
+项目历史/
