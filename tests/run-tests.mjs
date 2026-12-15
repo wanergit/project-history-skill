@@ -1,5 +1,5 @@
 // node --test tests/run-tests.mjs — unit and integration tests against fake agent stores.
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +20,15 @@ const CLI = path.join(fx.SKILL_DIR, 'scripts', 'cli.mjs');
 const HOOK = path.join(fx.SKILL_DIR, 'scripts', 'hook.mjs');
 const INSTALL = path.join(fx.SKILL_DIR, 'scripts', 'install.mjs');
 const TAG = fx.THINK_TAG;
+
+// Remove the temporary fake agent stores after the run.
+after(() => {
+  try {
+    fs.rmSync(fx.ROOT, { recursive: true, force: true });
+  } catch {
+    // best-effort cleanup
+  }
+});
 
 const BIG = fx.makeHome('big');
 const PROJ = fx.makeDir(BIG, 'projects', 'demo');
